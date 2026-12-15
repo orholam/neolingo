@@ -26,12 +26,12 @@ export function createProgressServer() {
     {
       title: 'Learning progress summary',
       description:
-        'Read-only vocabulary progress for every NeoLingo language: brain score, a past-week practice log (counts and brain-score change, not word lists), recently learned words, latest reviews, and words due for review. Pass dadjo, sumerian, korean, or french to limit to one language.',
+        'Read-only vocabulary progress for every NeoLingo language: brain score, a past-week practice log (counts and brain-score change, not word lists), recently learned words, latest reviews, and words due for review. Pass dadjo, sumerian, korean, french, or maldovian to limit to one language.',
       inputSchema: {
         language: z
           .string()
           .optional()
-          .describe('Optional language id or name: dadjo, sumerian, korean, or french.'),
+          .describe('Optional language id or name: dadjo, sumerian, korean, french, or maldovian.'),
       },
       annotations: { readOnlyHint: true },
     },
@@ -54,7 +54,7 @@ export function createProgressServer() {
         language: z
           .string()
           .optional()
-          .describe('Optional language id or name: dadjo, sumerian, korean, or french.'),
+          .describe('Optional language id or name: dadjo, sumerian, korean, french, or maldovian.'),
         limit: z
           .number()
           .int()

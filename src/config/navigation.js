@@ -49,6 +49,7 @@ export const PAGE_TITLES = {
   '/sumerian-dictionary': 'Dictionary',
   '/korean-dictionary': 'Dictionary',
   '/french-dictionary': 'Dictionary',
+  '/maldovian-dictionary': 'Dictionary',
   '/grammar': 'Grammar',
 }
 

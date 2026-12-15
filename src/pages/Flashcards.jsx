@@ -279,7 +279,7 @@ function Flashcards() {
         <FocusHeader title="Flashcards" backLabel="← Back to Vocabulary" backPath="/flashcards" />
         <FocusPageContent>
           <div className="max-w-lg mx-auto text-center">
-          <p className="text-gray-600 dark:text-gray-400 mb-4">Choose a language to start flashcards.</p>
+          <p className="text-gray-600 dark:text-gray-400 mb-4">No words to drill yet for {course.label}.</p>
           <button
             type="button"
             onClick={() => navigate('/languages')}

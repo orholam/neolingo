@@ -72,6 +72,24 @@ export const LANGUAGES = [
       'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-400',
   },
   {
+    id: 'maldovian',
+    code: 'maldovian',
+    name: 'Maldovian',
+    nativeName: 'Maldovian',
+    region: 'TBD',
+    speakers: 'TBD',
+    status: 'available',
+    defaultEnabled: false,
+    flag: '🗿',
+    tagline: 'Glyphs, sounds, and everyday words',
+    description:
+      'Maldovian is a newly added language. Learn its glyphs and sounds, then everyday words for people, actions, questions, and things.',
+    cardAccent: 'from-teal-400 to-emerald-500',
+    cardTagLabel: 'NEW',
+    cardTagColor:
+      'bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-400',
+  },
+  {
     id: 'more-coming',
     code: 'more-coming',
     name: 'More coming',

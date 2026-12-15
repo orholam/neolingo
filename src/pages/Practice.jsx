@@ -6,6 +6,7 @@ import { courseData, isLessonUnlocked, getAllLessons } from '../data/courseData'
 import { sumerianData } from '../data/sumerianCourseData'
 import { koreanData } from '../data/koreanCourseData'
 import { frenchData } from '../data/frenchCourseData'
+import { maldovianData } from '../data/maldovianCourseData'
 import { useSelectedLanguage } from '../contexts/LanguageContext'
 
 const COURSE_CONFIG = {
@@ -52,6 +53,17 @@ const COURSE_CONFIG = {
     dictRoute: '/french-dictionary',
     dictLabel: '🇫🇷 French dictionary',
     borderColor: 'border-blue-400 hover:border-blue-500',
+  },
+  maldovian: {
+    id: 'maldovian',
+    label: 'Maldovian',
+    icon: '🗿',
+    color: 'from-teal-400 to-emerald-500',
+    data: maldovianData,
+    description: maldovianData.description,
+    dictRoute: '/maldovian-dictionary',
+    dictLabel: '🗿 Maldovian dictionary',
+    borderColor: 'border-teal-400 hover:border-teal-500',
   },
 }
 
@@ -112,6 +124,16 @@ function Practice() {
           </div>
         </div>
       </div>
+
+      {allLessons.length === 0 && (
+        <div className="mb-6 rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 p-8 text-center">
+          <p className="text-4xl mb-3">🌱</p>
+          <p className="font-bold text-gray-900 dark:text-gray-100 mb-1">No lessons yet</p>
+          <p className="text-sm text-gray-600 dark:text-gray-400">
+            {selectedCourse.label} content is still being built. Check back soon.
+          </p>
+        </div>
+      )}
 
       {/* Lesson modules — circular path */}
       <div className="space-y-6">

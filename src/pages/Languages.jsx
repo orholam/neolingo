@@ -2,12 +2,13 @@ import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { LANGUAGES } from '../data/languages'
 import { getCourse } from '../data/courses'
+import { useAuth } from '../contexts/AuthContext'
+import { canAccessCourse } from '../lib/courseAccess'
 import { useLanguagePlan } from '../hooks/useLanguagePlan'
 import { useLanguageSwitch } from '../hooks/useLanguageSwitch'
 import { useSelectedLanguage } from '../contexts/LanguageContext'
 
-const AVAILABLE = LANGUAGES.filter((l) => l.status === 'available')
-const COMING_SOON = LANGUAGES.filter((l) => l.status !== 'available')
+
 
 function LanguageCard({ lang, inPlan, isActive, onTogglePlan, onOpen }) {
   const course = getCourse(lang.id)
@@ -124,6 +125,13 @@ export default function Languages() {
   const navigate = useNavigate()
   const { isInPlan, toggleLanguage, enabledLanguages } = useLanguagePlan()
   const { switchLanguage, selectedCourseId } = useLanguageSwitch()
+
+  const { user, loading } = useAuth()
+  const visibleLanguages = LANGUAGES.filter(
+    (lang) => loading || canAccessCourse(lang.id, user?.email)
+  )
+  const AVAILABLE = visibleLanguages.filter((l) => l.status === 'available')
+  const COMING_SOON = visibleLanguages.filter((l) => l.status !== 'available')
 
   const planLanguages = useMemo(
     () => enabledLanguages.filter((l) => l.status === 'available'),

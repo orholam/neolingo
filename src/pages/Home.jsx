@@ -8,6 +8,7 @@ import { courseData, isLessonUnlocked, getAllLessons } from '../data/courseData'
 import { sumerianData } from '../data/sumerianCourseData'
 import { koreanData } from '../data/koreanCourseData'
 import { frenchData } from '../data/frenchCourseData'
+import { maldovianData } from '../data/maldovianCourseData'
 import { dismissPlacement, loadPlacement } from '../utils/placementCheck'
 import BrainPowerScore from '../components/BrainPowerScore'
 
@@ -16,6 +17,7 @@ const COURSE_LESSONS = {
   sumerian: sumerianData,
   korean: koreanData,
   french: frenchData,
+  maldovian: maldovianData,
 }
 
 function Home() {
@@ -43,6 +45,7 @@ function Home() {
       ? placementOverride.data
       : loadedPlacement
   const showWordCheck =
+    course.dictionary.length > 0 &&
     placement.status !== 'completed' &&
     placement.status !== 'dismissed' &&
     (masteredCount === 0 || placement.answered.length > 0)
@@ -77,6 +80,8 @@ function Home() {
             <h2 className="text-xl font-bold text-gray-900 dark:text-gray-50">{course.label}</h2>
             {nextLesson ? (
               <p className="text-sm text-gray-600 dark:text-gray-400">Up next: {nextLesson.name}</p>
+            ) : allLessons.length === 0 ? (
+              <p className="text-sm text-gray-600 dark:text-gray-400">No lessons yet — content coming soon.</p>
             ) : (
               <p className="text-sm text-gray-600 dark:text-gray-400">All lessons complete — great work!</p>
             )}

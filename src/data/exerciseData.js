@@ -3,6 +3,7 @@
 
 import { sumerianExerciseTemplates } from './sumerianExerciseData'
 import { frenchExerciseTemplates } from './frenchExerciseData'
+import { maldovianExerciseTemplates } from './maldovianExerciseData'
 
 // Exercise type definitions
 export const exerciseTypes = {
@@ -18,10 +19,11 @@ export const exerciseTypes = {
   READ_SELECT: 'read-select',
 }
 
-// Exercise templates by lesson ID (Dadjo: 1–10, Ancient Sumerian: 101–103, French: 301–304)
+// Exercise templates by lesson ID (Dadjo: 1–10, Ancient Sumerian: 101–103, French: 301–304, Maldovian: 401+)
 export const exerciseTemplates = {
   ...sumerianExerciseTemplates,
   ...frenchExerciseTemplates,
+  ...maldovianExerciseTemplates,
   // Basics 1 - Lesson 1
   1: [
     {

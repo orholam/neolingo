@@ -4,6 +4,8 @@ import {
   getDefaultLanguagePlan,
   normalizeLanguagePlan,
 } from '../data/languages'
+import { useAuth } from '../contexts/AuthContext'
+import { canAccessCourse } from '../lib/courseAccess'
 
 const STORAGE_KEY = 'languagePlan'
 
@@ -55,8 +57,14 @@ export function useLanguagePlan() {
     commitPlan(next.length > 0 ? next : plan)
   }, [])
 
+  const { user, loading } = useAuth()
   const isInPlan = (id) => current.includes(id)
-  const enabledLanguages = LANGUAGES.filter((lang) => current.includes(lang.id))
+  // While auth is loading, keep the stored plan as-is so a returning
+  // allowed user's selection is not clobbered; once known, restricted
+  // courses drop out of the enabled plan for everyone else.
+  const enabledLanguages = LANGUAGES.filter(
+    (lang) => current.includes(lang.id) && (loading || canAccessCourse(lang.id, user?.email))
+  )
 
   return {
     plan: current,

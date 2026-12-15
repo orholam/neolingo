@@ -18,6 +18,8 @@ import {
 import BrainPowerScore from '../components/BrainPowerScore'
 import BrainPowerChart from '../components/BrainPowerChart'
 import { useBrainPower } from '../hooks/useBrainPower'
+import { useAuth } from '../contexts/AuthContext'
+import { canAccessCourse } from '../lib/courseAccess'
 
 const BRAIN_COURSES = Object.fromEntries(
   Object.entries(COURSES).map(([id, course]) => [
@@ -227,7 +229,11 @@ function DigitalBrain() {
     return () => obs.disconnect()
   }, [])
 
-  const course = BRAIN_COURSES[langId] || null
+  const { user: authUser, loading: authLoading } = useAuth()
+  const course =
+    !authLoading && langId === 'maldovian' && !canAccessCourse('maldovian', authUser?.email)
+      ? null
+      : BRAIN_COURSES[langId] || null
   const dictionary = course?.dictionary || []
   const languageId = course ? getLanguageId(course.id) : 'Dadjo'
   const { getUniversalMasteredWords } = useWordMastery(languageId, dictionary)
