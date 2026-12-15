@@ -4,14 +4,17 @@ import { useSelectedLanguage } from '../contexts/LanguageContext'
 import { useLanguageSwitch } from '../hooks/useLanguageSwitch'
 import { getCourse } from '../data/courses'
 import { GRAMMAR_BY_COURSE, listGrammarCourses } from '../data/grammarReferences'
+import { useAuth } from '../contexts/AuthContext'
+import { canAccessCourse } from '../lib/courseAccess'
 
 const ACCENT_HEADER = {
   amber: 'bg-amber-100 dark:bg-amber-900/40',
   rose: 'bg-rose-100 dark:bg-rose-900/40',
   indigo: 'bg-indigo-100 dark:bg-indigo-900/40',
+  teal: 'bg-teal-100 dark:bg-teal-900/40',
 }
 
-function GrammarTable({ columns, rows }) {
+function GrammarTable({ columns, rows, scriptFont }) {
   if (!columns?.length || !rows?.length) return null
   return (
     <div className="overflow-x-auto -mx-1">
@@ -39,7 +42,9 @@ function GrammarTable({ columns, rows }) {
                   key={j}
                   className={`py-2.5 px-2 ${
                     j === 0
-                      ? 'font-semibold text-gray-800 dark:text-gray-200 whitespace-nowrap text-[15px]'
+                      ? scriptFont === 'maldovian'
+                        ? 'font-maldovian text-gray-900 dark:text-gray-100 whitespace-nowrap text-2xl leading-tight'
+                        : 'font-semibold text-gray-800 dark:text-gray-200 whitespace-nowrap text-[15px]'
                       : 'text-gray-700 dark:text-gray-300 font-mono text-[13px]'
                   }`}
                 >
@@ -92,7 +97,9 @@ function SectionCard({ section, open, onToggle }) {
             </dl>
           )}
 
-          {section.columns && <GrammarTable columns={section.columns} rows={section.rows} />}
+          {section.columns && (
+            <GrammarTable columns={section.columns} rows={section.rows} scriptFont={section.scriptFont} />
+          )}
 
           {section.phrases && (
             <ul className="space-y-3">
@@ -178,8 +185,12 @@ export default function GrammarReference() {
   const { selectedCourseId } = useSelectedLanguage()
   const { switchLanguage } = useLanguageSwitch()
   const course = getCourse(selectedCourseId)
-  const grammar = GRAMMAR_BY_COURSE[selectedCourseId] || null
-  const availableIds = listGrammarCourses()
+  const { user, loading } = useAuth()
+  const canSeeSelected = loading || canAccessCourse(selectedCourseId, user?.email)
+  const grammar = canSeeSelected ? GRAMMAR_BY_COURSE[selectedCourseId] || null : null
+  const availableIds = listGrammarCourses().filter(
+    (id) => loading || canAccessCourse(id, user?.email)
+  )
 
   const sectionIds = useMemo(
     () => (grammar ? grammar.sections.map((s) => s.id) : []),

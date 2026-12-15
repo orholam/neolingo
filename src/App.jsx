@@ -1,6 +1,9 @@
-import { Routes, Route } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
-import { usePostAuthRedirect } from './contexts/AuthContext'
+import { usePostAuthRedirect, useAuth } from './contexts/AuthContext'
+import { useSelectedLanguage } from './contexts/LanguageContext'
+import { canAccessCourse } from './lib/courseAccess'
 import Landing from './pages/Landing'
 import Home from './pages/Home'
 import Lesson from './pages/Lesson'
@@ -9,6 +12,7 @@ import Dictionary from './pages/Dictionary'
 import SumerianDictionary from './pages/SumerianDictionary'
 import KoreanDictionary from './pages/KoreanDictionary'
 import FrenchDictionary from './pages/FrenchDictionary'
+import MaldovianDictionary from './pages/MaldovianDictionary'
 import GrammarReference from './pages/GrammarReference'
 import FlashcardSessions from './pages/FlashcardSessions'
 import Flashcards from './pages/Flashcards'
@@ -22,8 +26,31 @@ import PlacementTest from './pages/PlacementTest'
 import AppShell from './components/AppShell'
 import FocusLayout from './components/FocusLayout'
 
+// Maldovian is only available to the allowed account: if a persisted
+// selection points at it for anyone else, fall back to Dadjo once auth
+// state is known.
+function useMaldovianAccessGuard() {
+  const { user, loading } = useAuth()
+  const { selectedCourseId, setSelectedCourseId } = useSelectedLanguage()
+
+  useEffect(() => {
+    if (loading) return
+    if (selectedCourseId === 'maldovian' && !canAccessCourse('maldovian', user?.email)) {
+      setSelectedCourseId('dadjo')
+    }
+  }, [loading, user, selectedCourseId, setSelectedCourseId])
+}
+
+function MaldovianDictionaryRoute() {
+  const { user, loading } = useAuth()
+  if (loading) return null
+  if (!canAccessCourse('maldovian', user?.email)) return <Navigate to="/languages" replace />
+  return <MaldovianDictionary />
+}
+
 function App() {
   usePostAuthRedirect()
+  useMaldovianAccessGuard()
 
   return (
     <>
@@ -40,6 +67,7 @@ function App() {
           <Route path="/sumerian-dictionary" element={<SumerianDictionary />} />
           <Route path="/korean-dictionary" element={<KoreanDictionary />} />
           <Route path="/french-dictionary" element={<FrenchDictionary />} />
+          <Route path="/maldovian-dictionary" element={<MaldovianDictionaryRoute />} />
           <Route path="/grammar" element={<GrammarReference />} />
           <Route path="/brain/:langId" element={<DigitalBrain />} />
           <Route path="/brain-map/:langId" element={<SemanticBrainMap />} />

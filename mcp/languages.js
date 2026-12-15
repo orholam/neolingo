@@ -3,6 +3,7 @@ export const LANGUAGES = [
   { id: 'sumerian', name: 'Sumerian', memoryKey: 'Sumerian', dictionary: 'src/data/sumerianDictionary.jsonl' },
   { id: 'korean', name: 'Korean', memoryKey: 'Korean', dictionary: 'src/data/koreanDictionary.jsonl' },
   { id: 'french', name: 'French', memoryKey: 'French', dictionary: 'src/data/frenchDictionary.jsonl' },
+  { id: 'maldovian', name: 'Maldovian', memoryKey: 'Maldovian', dictionary: 'src/data/maldovianDictionary.jsonl' },
 ]
 
 export function findLanguage(query) {

@@ -8,6 +8,8 @@ import BrainViewToggle from '../components/BrainViewToggle'
 import BrainCanvasFrame from '../components/BrainCanvasFrame'
 import { COURSES, getLanguageId } from '../data/courses'
 import { useWordMastery } from '../hooks/useWordMastery'
+import { useAuth } from '../contexts/AuthContext'
+import { canAccessCourse } from '../lib/courseAccess'
 import { buildGraph, MIN_WORDS } from '../utils/semanticMapGraph'
 import {
   BrainCamera,
@@ -227,7 +229,11 @@ export default function SemanticBrainMap() {
     return () => obs.disconnect()
   }, [])
 
-  const course = COURSES[langId] || null
+  const { user: authUser, loading: authLoading } = useAuth()
+  const course =
+    !authLoading && langId === 'maldovian' && !canAccessCourse('maldovian', authUser?.email)
+      ? null
+      : COURSES[langId] || null
   const dictionary = course?.dictionary || []
   const languageId = course ? getLanguageId(course.id) : 'Dadjo'
   const { getUniversalMasteredWords } = useWordMastery(languageId, dictionary)

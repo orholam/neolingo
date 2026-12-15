@@ -8,6 +8,8 @@ import { useGems } from '../hooks/useGems'
 import FocusHeader from '../components/FocusHeader'
 import { getExerciseComponent } from '../utils/exerciseFactory'
 import { validateAnswer, getFeedbackMessage } from '../utils/validation'
+import { useAuth } from '../contexts/AuthContext'
+import { canAccessCourse } from '../lib/courseAccess'
 
 function Lesson() {
   const navigate = useNavigate()
@@ -19,6 +21,7 @@ function Lesson() {
   const { updateStreak } = useStreak()
   const { hearts, loseHeart, refillHearts, hasHearts } = useHearts()
   const { gems, spendGems, canAfford, earnGemsForLesson } = useGems()
+  const { user, loading: authLoading } = useAuth()
 
   const exercises = getExercisesForLesson(lessonId)
   const [currentExerciseIndex, setCurrentExerciseIndex] = useState(0)
@@ -142,10 +145,47 @@ function Lesson() {
     )
   }
 
+  if (lessonId >= 401 && lessonId <= 404) {
+    if (authLoading) {
+      return (
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+          <p className="text-gray-600 dark:text-gray-400">Loading exercise...</p>
+        </div>
+      )
+    }
+    if (!canAccessCourse('maldovian', user?.email)) {
+      return (
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 max-w-md w-full text-center">
+            <div className="text-6xl mb-4">🗿</div>
+            <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4">Not available on this account</h2>
+            <p className="text-gray-600 dark:text-gray-400 mb-6">
+              Maldovian lessons are only available on the shellartists@gmail.com account.
+            </p>
+            <button onClick={() => navigate('/practice')}
+              className="w-full bg-duo-green hover:bg-duo-green-dark text-white font-bold py-4 rounded-lg transition-colors">
+              Back to lessons
+            </button>
+          </div>
+        </div>
+      )
+    }
+  }
+
   if (!currentExercise) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
-        <p className="text-gray-600 dark:text-gray-400">Loading exercise...</p>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center p-4">
+        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 max-w-md w-full text-center">
+          <div className="text-6xl mb-4">🌱</div>
+          <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-4">No exercises yet</h2>
+          <p className="text-gray-600 dark:text-gray-400 mb-6">
+            This lesson has no exercises yet. Check back soon.
+          </p>
+          <button onClick={() => navigate('/practice')}
+            className="w-full bg-duo-green hover:bg-duo-green-dark text-white font-bold py-4 rounded-lg transition-colors">
+            Back to lessons
+          </button>
+        </div>
       </div>
     )
   }
@@ -184,17 +224,23 @@ function Lesson() {
           {currentExercise.text && currentExercise.type !== 'fill-blank' && (
             <div className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-8 text-center py-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
               {currentExercise.text}
+              {currentExercise.phonetic && (
+                <div className="mt-1 text-base font-normal text-gray-500 dark:text-gray-400">
+                  [{currentExercise.phonetic}]
+                </div>
+              )}
             </div>
           )}
           {ExerciseComponent && (
             <ExerciseComponent
+              key={currentExerciseIndex}
               exercise={currentExercise}
               onAnswer={handleAnswer}
               disabled={showResult}
               {...resultState}
             />
           )}
-          {showResult && (
+          {showResult && currentExercise.type !== 'learn' && (
             <div className={`mt-6 p-4 rounded-lg text-center ${
               isCorrect
                 ? 'bg-green-50 dark:bg-green-900/30 text-green-800 dark:text-green-200'

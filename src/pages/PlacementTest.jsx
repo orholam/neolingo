@@ -127,7 +127,24 @@ export default function PlacementTest() {
             </div>
           </div>
 
-          {finished ? (
+          {total === 0 ? (
+            <div className="rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-8 text-center shadow-sm">
+              <p className="text-4xl mb-3">🌱</p>
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-50 mb-2">
+                No words yet
+              </h1>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">
+                The {course.label} word list is still being built.
+              </p>
+              <button
+                type="button"
+                onClick={() => navigate('/home')}
+                className="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-500"
+              >
+                Back to dashboard
+              </button>
+            </div>
+          ) : finished ? (
             <div className="rounded-3xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-8 text-center shadow-sm">
               <p className="text-4xl mb-3">🧠</p>
               <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-50 mb-2">

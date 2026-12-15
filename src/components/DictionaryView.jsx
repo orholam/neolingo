@@ -23,6 +23,11 @@ const ACCENT = {
     pos: 'text-amber-600 dark:text-amber-400',
     ring: 'focus:ring-amber-500 focus:border-amber-500',
   },
+  maldovian: {
+    iconBg: 'bg-teal-100 dark:bg-teal-900/40',
+    pos: 'text-teal-600 dark:text-teal-400',
+    ring: 'focus:ring-teal-500 focus:border-teal-500',
+  },
 }
 
 function DictionaryEntryRow({ entry, index, variant }) {
@@ -38,7 +43,11 @@ function DictionaryEntryRow({ entry, index, variant }) {
             {variant === 'sumerian' && entry.script && (
               <span className="text-xl text-gray-900 dark:text-gray-100">{entry.script}</span>
             )}
-            <span className="text-base font-semibold text-gray-900 dark:text-gray-100">
+            <span
+              className={`font-semibold text-gray-900 dark:text-gray-100 ${
+                variant === 'maldovian' ? 'font-maldovian text-2xl leading-tight' : 'text-base'
+              }`}
+            >
               {entry.headword}
             </span>
             {showPhonetic && (
@@ -70,10 +79,10 @@ function DictionaryEntryRow({ entry, index, variant }) {
               ))}
             </div>
           )}
-          {(variant === 'korean' || variant === 'french') && entry.category && (
+          {(variant === 'korean' || variant === 'french' || variant === 'maldovian') && entry.category && (
             <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">{entry.category}</p>
           )}
-          {(variant === 'sumerian' || variant === 'french') && entry.notes && (
+          {(variant === 'sumerian' || variant === 'french' || variant === 'maldovian') && entry.notes && (
             <p className="mt-1 text-[11px] text-gray-500 dark:text-gray-400">{entry.notes}</p>
           )}
         </div>

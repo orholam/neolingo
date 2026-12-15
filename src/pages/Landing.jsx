@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import ThemeToggle from '../components/ThemeToggle'
 import AccountMenu from '../components/AccountMenu'
+import { useAuth } from '../contexts/AuthContext'
+import { canAccessCourse } from '../lib/courseAccess'
 import { LANGUAGES } from '../data/languages'
 
 const ROTATING_WORDS = ['rarest', 'forgotten', 'endangered', 'ancient', 'dying', 'constructed']
@@ -87,6 +89,10 @@ function MarqueeLangs() {
 
 export default function Landing() {
   const navigate = useNavigate()
+  const { user, loading } = useAuth()
+  const visibleLanguages = LANGUAGES.filter(
+    (lang) => loading || canAccessCourse(lang.id, user?.email)
+  )
 
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-gray-100 overflow-x-hidden">
@@ -191,7 +197,7 @@ export default function Landing() {
             Pick a language, start today.
           </h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {LANGUAGES.map(
+            {visibleLanguages.map(
               ({
                 id,
                 flag,

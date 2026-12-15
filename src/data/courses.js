@@ -2,6 +2,7 @@ import { dadjoDictionary } from './dadjoDictionary'
 import { sumerianDictionary } from './sumerianDictionary'
 import { koreanDictionary } from './koreanDictionary'
 import { frenchDictionary } from './frenchDictionary'
+import { maldovianDictionary } from './maldovianDictionary'
 
 export const COURSES = {
   dadjo: {
@@ -47,6 +48,17 @@ export const COURSES = {
     accent: '#2563eb',
     accentDim: '#1e3a8a',
     embeddingsPath: () => import('./frenchEmbeddings.json'),
+  },
+  maldovian: {
+    id: 'maldovian',
+    label: 'Maldovian',
+    emoji: '🗿',
+    languageId: 'Maldovian',
+    dictionary: maldovianDictionary,
+    dictRoute: '/maldovian-dictionary',
+    accent: '#14b8a6',
+    accentDim: '#134e4a',
+    embeddingsPath: () => import('./maldovianEmbeddings.json'),
   },
 }
 
